@@ -102,12 +102,12 @@ export function LaniakeaBackground({
 
     let config = getResponsiveConfig(window.innerWidth);
 
-    // Visibility API: Pause rendering when tab is hidden to save battery & GPU
     const handleVisibilityChange = () => {
       isTabVisible = !document.hidden;
       if (isTabVisible) {
+        cancelAnimationFrame(animationFrameId);
         lastTime = performance.now();
-        requestAnimationFrame(render);
+        animationFrameId = requestAnimationFrame(render);
       }
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -146,7 +146,7 @@ export function LaniakeaBackground({
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
 
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // 3D Attractor positions scaled for mobile/tablet/desktop
       attractors3D.length = 0;
@@ -241,48 +241,43 @@ export function LaniakeaBackground({
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseleave", handleMouseLeave, { passive: true });
 
-    // Theme Color Palettes (strict sync with site design system)
     const getThemeColors = (isDark: boolean) => {
       if (isDark) {
         return {
-          bg: "#09090b",
-          milkyWayCoreInner: "rgba(224, 242, 254, 0.75)",
-          milkyWayCoreOuter: "rgba(56, 189, 248, 0.25)",
-          milkyWayGlow: "rgba(168, 85, 247, 0.16)",
-          milkyWayDust: "rgba(236, 72, 153, 0.12)",
-          spiralArmStroke1: "rgba(56, 189, 248, 0.18)",
-          spiralArmStroke2: "rgba(168, 85, 247, 0.14)",
-          filamentStroke1: "rgba(56, 189, 248, 0.12)",
-          filamentStroke2: "rgba(168, 85, 247, 0.1)",
-          webLine: "rgba(129, 140, 248, 0.045)",
+          bg: "#161822",
+          milkyWayCoreInner: "rgba(200, 211, 245, 0.8)",
+          milkyWayCoreOuter: "rgba(122, 162, 247, 0.28)",
+          milkyWayGlow: "rgba(187, 154, 247, 0.18)",
+          milkyWayDust: "rgba(125, 207, 255, 0.14)",
+          filamentStroke1: "rgba(125, 207, 255, 0.12)",
+          filamentStroke2: "rgba(187, 154, 247, 0.1)",
+          webLine: "rgba(122, 162, 247, 0.055)",
           particles: [
-            "rgba(240, 249, 255, 0.8)",
-            "rgba(186, 230, 253, 0.75)",
-            "rgba(221, 214, 254, 0.75)",
-            "rgba(244, 114, 182, 0.65)",
+            "rgba(200, 211, 245, 0.85)",
+            "rgba(122, 162, 247, 0.8)",
+            "rgba(187, 154, 247, 0.75)",
+            "rgba(125, 207, 255, 0.72)",
           ],
-          attractorGlow: "rgba(168, 85, 247, 0.05)",
+          attractorGlow: "rgba(122, 162, 247, 0.07)",
         };
       }
 
       return {
-        bg: "#ffffff",
-        milkyWayCoreInner: "rgba(79, 70, 229, 0.35)",
-        milkyWayCoreOuter: "rgba(99, 102, 241, 0.15)",
-        milkyWayGlow: "rgba(124, 58, 237, 0.09)",
-        milkyWayDust: "rgba(14, 165, 233, 0.07)",
-        spiralArmStroke1: "rgba(79, 70, 229, 0.09)",
-        spiralArmStroke2: "rgba(124, 58, 237, 0.07)",
-        filamentStroke1: "rgba(79, 70, 229, 0.06)",
-        filamentStroke2: "rgba(14, 165, 233, 0.05)",
-        webLine: "rgba(100, 116, 139, 0.03)",
+        bg: "#e9edf7",
+        milkyWayCoreInner: "rgba(46, 125, 233, 0.34)",
+        milkyWayCoreOuter: "rgba(122, 162, 247, 0.18)",
+        milkyWayGlow: "rgba(120, 71, 189, 0.10)",
+        milkyWayDust: "rgba(0, 113, 151, 0.08)",
+        filamentStroke1: "rgba(46, 125, 233, 0.08)",
+        filamentStroke2: "rgba(0, 113, 151, 0.06)",
+        webLine: "rgba(46, 125, 233, 0.04)",
         particles: [
-          "rgba(79, 70, 229, 0.45)",
-          "rgba(14, 165, 233, 0.4)",
-          "rgba(124, 58, 237, 0.4)",
-          "rgba(100, 116, 139, 0.35)",
+          "rgba(46, 125, 233, 0.55)",
+          "rgba(0, 113, 151, 0.48)",
+          "rgba(120, 71, 189, 0.45)",
+          "rgba(85, 96, 128, 0.4)",
         ],
-        attractorGlow: "rgba(99, 102, 241, 0.035)",
+        attractorGlow: "rgba(46, 125, 233, 0.045)",
       };
     };
 
@@ -504,8 +499,14 @@ export function LaniakeaBackground({
         });
       }
 
-      // 4. Laniakea Particles
-      particles3D.forEach((p) => {
+      const projectedParticles: Array<{
+        screenX: number;
+        screenY: number;
+        depth: number;
+      }> = new Array(particles3D.length);
+
+      for (let i = 0; i < particles3D.length; i++) {
+        const p = particles3D[i];
         const targetAttractor = attractors3D[p.attractorIndex];
 
         const dx = targetAttractor.x - p.x;
@@ -550,6 +551,8 @@ export function LaniakeaBackground({
           cameraRotY,
           cameraYOffset,
         );
+        projectedParticles[i] = proj;
+
         if (proj.depth > 20) {
           const particleSize = p.radius * proj.scale;
           ctx.fillStyle = colors.particles[p.colorIndex];
@@ -563,43 +566,27 @@ export function LaniakeaBackground({
           );
           ctx.fill();
         }
-      });
+      }
 
-      // 5. Inter-Particle 3D Web Network
       ctx.strokeStyle = colors.webLine;
       ctx.lineWidth = 0.65;
-      const MAX_3D_WEB_DIST = width < 640 ? 100 : 125;
+      const maxWebDistSq = (width < 640 ? 100 : 125) ** 2;
 
       for (let i = 0; i < particles3D.length; i += 2) {
-        const p1 = particles3D[i];
-        const proj1 = project3D(
-          p1.x,
-          p1.y,
-          p1.z,
-          cameraRotX,
-          cameraRotY,
-          cameraYOffset,
-        );
+        const proj1 = projectedParticles[i];
         if (proj1.depth <= 20) continue;
+        const p1 = particles3D[i];
 
         for (let j = i + 1; j < particles3D.length; j += 2) {
+          const proj2 = projectedParticles[j];
+          if (proj2.depth <= 20) continue;
           const p2 = particles3D[j];
+
           const dx = p1.x - p2.x;
           const dy = p1.y - p2.y;
           const dz = p1.z - p2.z;
-          const distSq = dx * dx + dy * dy + dz * dz;
 
-          if (distSq < MAX_3D_WEB_DIST * MAX_3D_WEB_DIST) {
-            const proj2 = project3D(
-              p2.x,
-              p2.y,
-              p2.z,
-              cameraRotX,
-              cameraRotY,
-              cameraYOffset,
-            );
-            if (proj2.depth <= 20) continue;
-
+          if (dx * dx + dy * dy + dz * dz < maxWebDistSq) {
             ctx.beginPath();
             ctx.moveTo(proj1.screenX, proj1.screenY);
             ctx.lineTo(proj2.screenX, proj2.screenY);

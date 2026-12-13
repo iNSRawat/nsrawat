@@ -212,7 +212,7 @@ const options: MDXRemoteProps["options"] = {
         rehypePrettyCode,
         {
           theme: {
-            dark: "github-dark",
+            dark: "tokyo-night",
             light: "github-light",
           },
           keepBackground: false,

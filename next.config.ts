@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
       "recharts",
       "motion",
       "date-fns",
-      "@radix-ui/react-icons",
       "radix-ui",
       "react-hook-form",
       "zod",

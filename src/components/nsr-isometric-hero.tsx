@@ -407,14 +407,11 @@ export function NsrIsometricHero() {
               gradientUnits="userSpaceOnUse"
               gradientTransform="rotate(-30 500 305) translate(0 35)"
             >
+              <stop className="dark:[stop-color:#c8d3f5]" stopColor="#2e7de9" />
               <stop
-                className="dark:[stop-color:#ffffff]"
-                stopColor="var(--color-zinc-800, #27272a)"
-              />
-              <stop
-                className="dark:[stop-color:var(--color-zinc-500, #71717a)]"
+                className="dark:[stop-color:#7aa2f7]"
                 offset="1"
-                stopColor="var(--color-zinc-400, #a1a1aa)"
+                stopColor="#7aa2f7"
                 stopOpacity="0"
               />
             </motion.radialGradient>

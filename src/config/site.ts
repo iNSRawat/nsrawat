@@ -10,8 +10,8 @@ export const SITE_INFO = {
 };
 
 export const META_THEME_COLORS = {
-  light: "#FAF8F5",
-  dark: "#09090b",
+  light: "#e9edf7",
+  dark: "#161822",
 };
 
 export const MAIN_NAV: NavItem[] = [

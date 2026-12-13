@@ -40,11 +40,13 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
+import { META_THEME_COLORS } from "@/config/site";
 import type { Post } from "@/features/blog/types/post";
 import { BOOKS } from "@/features/books/data/books";
 import { BOOKMARKS } from "@/features/portfolio/data/bookmarks";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
 import type { Snippet } from "@/features/snippets/types/snippet";
+import { useMetaColor } from "@/hooks/use-meta-color";
 import { useSound } from "@/hooks/use-sound";
 import { trackEvent } from "@/lib/events";
 import { copyText } from "@/utils/copy";
@@ -186,6 +188,7 @@ export function CommandMenu({
   const router = useRouter();
 
   const { setTheme, resolvedTheme } = useTheme();
+  const { setMetaColor } = useMetaColor();
 
   const [open, setOpen] = useState(false);
 
@@ -259,15 +262,18 @@ export function CommandMenu({
       });
 
       setTheme(theme);
-
-      // if (!document.startViewTransition) {
-      //   setTheme(theme);
-      //   return;
-      // }
-
-      // document.startViewTransition(() => setTheme(theme));
+      if (theme === "system") {
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        setMetaColor(
+          prefersDark ? META_THEME_COLORS.dark : META_THEME_COLORS.light,
+        );
+      } else {
+        setMetaColor(META_THEME_COLORS[theme]);
+      }
     },
-    [playClick, setTheme],
+    [playClick, setMetaColor, setTheme],
   );
 
   const { componentLinks, blogLinks } = useMemo(

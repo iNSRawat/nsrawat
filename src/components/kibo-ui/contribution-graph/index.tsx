@@ -78,11 +78,11 @@ const THEME = cn(
   // Level 0 (Empty): Subtle neutral background
   'data-[level="0"]:fill-muted-foreground/10',
 
-  // Light Mode Colors (Monochrome Grayscale)
-  'data-[level="1"]:fill-[#9e9e9e]',
-  'data-[level="2"]:fill-[#6e6e6e]',
-  'data-[level="3"]:fill-[#444444]',
-  'data-[level="4"]:fill-[#1a1a1a]',
+  // Light Mode Colors (Tokyo Day Blue)
+  'data-[level="1"]:fill-[#bfdbfe]',
+  'data-[level="2"]:fill-[#60a5fa]',
+  'data-[level="3"]:fill-[#3b82f6]',
+  'data-[level="4"]:fill-[#2e7de9]',
 
   // Dark Mode Colors (Monochrome Grayscale)
   'dark:data-[level="1"]:fill-[#4a4a4a]',

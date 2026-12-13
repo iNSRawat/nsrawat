@@ -168,212 +168,211 @@
 }
 
 :root {
-  /* Eye-friendly warm-tinted soft paper/ivory background (soft, soothing, not gray, not glaring white) */
-  --background: oklch(0.985 0.007 85);
+  /* Tokyo Night Day inspired cool frost-lavender light background */
+  --background: #e9edf7;
 
-  /* Warm deep charcoal foreground (smooth readability without harsh pitch-black contrast) */
-  --foreground: oklch(0.20 0.012 80);
+  /* Deep slate-navy foreground */
+  --foreground: #1e2438;
 
   /* Primary action / text */
-  --primary: oklch(0.20 0.012 80);
+  --primary: #1e2438;
 
-  /* Primary foreground */
-  --primary-foreground: oklch(0.985 0.005 85);
+  /* Crisp frost-white text on primary buttons */
+  --primary-foreground: #f5f7fc;
 
-  /* Soft warm secondary / badges / pills */
-  --secondary: oklch(0.95 0.01 85);
+  /* Soft frost-lavender secondary / badges / pills */
+  --secondary: #dce2f2;
 
   /* Secondary foreground */
-  --secondary-foreground: oklch(0.20 0.012 80);
+  --secondary-foreground: #1e2438;
 
-  /* Soft warm muted backgrounds */
-  --muted: oklch(0.95 0.01 85);
+  /* Soft cool muted backgrounds */
+  --muted: #e0e5f3;
 
-  /* Readable, comfortable warm muted text */
-  --muted-foreground: oklch(0.44 0.015 80);
+  /* Readable cool slate-indigo muted text */
+  --muted-foreground: #556080;
 
-  /* Elevated cards - clean soft warm white with subtle contrast */
-  --card: oklch(0.996 0.003 85);
+  /* Elevated frosted cards */
+  --card: #f5f7fc;
 
   /* Card text */
-  --card-foreground: oklch(0.20 0.012 80);
+  --card-foreground: #1e2438;
 
   /* Popovers */
-  --popover: oklch(0.996 0.003 85);
+  --popover: #f7f9fd;
 
   /* Popover text */
-  --popover-foreground: oklch(0.20 0.012 80);
+  --popover-foreground: #1e2438;
 
-  --popover-border: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --popover-border: color-mix(in oklab, #2e7de9 18%, #cbd3e6);
 
   /* Accent highlights */
-  --accent: oklch(0.945 0.01 85);
+  --accent: #dce3f5;
 
-  --accent2: color-mix(in oklab, var(--accent) 50%, transparent);
+  --accent2: color-mix(in oklab, var(--accent) 55%, transparent);
 
   /* Accent foreground */
-  --accent-foreground: oklch(0.20 0.012 80);
+  --accent-foreground: #1e2438;
 
-  /* Subtle warm border */
-  --border: oklch(0.915 0.008 85);
+  /* Subtle cool border */
+  --border: #cfd6e8;
 
   /* Edge separator lines */
-  --edge: color-mix(in oklab, var(--border) 64%, var(--background));
+  --edge: color-mix(in oklab, var(--border) 75%, var(--background));
 
-  /* Minimal dotted lines (Krishna Gupta style) */
+  /* Minimal dotted lines */
   --line-soft: color-mix(in oklab, var(--foreground) 28%, transparent);
   --line-dot: color-mix(in oklab, var(--foreground) 13%, transparent);
 
   /* Inputs */
-  --input: oklch(0.915 0.008 85);
+  --input: #cfd6e8;
 
   /* Focus ring */
-  --ring: oklch(0.68 0.02 80);
+  --ring: #2e7de9;
 
-  --info: oklch(0.64 0.17 244.98);
+  --info: #007197;
 
   /* Success */
-  --success: oklch(0.68 0.219 149.579);
+  --success: #587539;
 
   /* Destructive */
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: #f52a65;
 
   /* Link */
-  --link: oklch(0.488 0.243 264.376);
+  --link: #2e7de9;
 
   /* Code blocks */
-  --code: oklch(0.955 0.008 85);
+  --code: #dfe4f2;
 
-  --code-foreground: oklch(0.18 0.01 80);
+  --code-foreground: #1e2438;
 
-  --code-number: oklch(0.65 0.015 80);
+  --code-number: #6c7799;
 
-  --code-highlight: oklch(0.94 0.01 85);
+  --code-highlight: #d2daf0;
 
-  --selection: oklch(0.20 0.012 80);
+  --selection: #b6ccf5;
 
-  --selection-foreground: oklch(0.985 0.005 85);
+  --selection-foreground: #1e2438;
 
-  --shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-popover: 0 8px 28px rgba(30, 41, 82, 0.10);
 
-  /* NSR 3D Isometric Monogram Colors - Light Theme */
-  --color-hero-bg: color-mix(in oklab, var(--background) 88%, transparent);
-  --color-stroke: color-mix(in oklab, var(--foreground) 16%, var(--background));
-  --color-stroke-hover: color-mix(in oklab, var(--foreground) 42%, var(--background));
-  --color-hatch: color-mix(in oklab, var(--foreground) 8%, var(--background));
-  --color-depth: color-mix(in oklab, var(--foreground) 5%, var(--background));
-  --color-grid: color-mix(in oklab, var(--foreground) 5%, transparent);
-  --color-helper: color-mix(in oklab, var(--foreground) 10%, transparent);
+  /* NSR 3D Isometric Monogram Colors - Tokyo Day Light Theme */
+  --color-hero-bg: color-mix(in oklab, var(--card) 82%, transparent);
+  --color-stroke: color-mix(in oklab, #2e7de9 22%, var(--background));
+  --color-stroke-hover: color-mix(in oklab, #2e7de9 48%, var(--background));
+  --color-hatch: color-mix(in oklab, #2e7de9 8%, var(--background));
+  --color-depth: color-mix(in oklab, #2e7de9 6%, var(--background));
+  --color-grid: color-mix(in oklab, #2e7de9 7%, transparent);
+  --color-helper: color-mix(in oklab, #2e7de9 14%, transparent);
   --color-text-var: color-mix(in oklab, var(--foreground) 45%, transparent);
-  --color-stroke-mix: color-mix(in oklab, var(--foreground) 30%, var(--background));
-  --color-stroke-hover-mix: color-mix(in oklab, var(--foreground) 55%, var(--background));
-  --color-hatch-mix: color-mix(in oklab, var(--foreground) 18%, var(--background));
+  --color-stroke-mix: color-mix(in oklab, #2e7de9 34%, var(--background));
+  --color-stroke-hover-mix: color-mix(in oklab, #2e7de9 60%, var(--background));
+  --color-hatch-mix: color-mix(in oklab, #7847bd 18%, var(--background));
 }
 
 .dark {
-  /* zinc-950 */
-  --background: oklch(0.141 0.005 285.823);
+  /* Tokyo Night deep indigo-slate background */
+  --background: #161822;
 
-  /* zinc-50 */
-  --foreground: oklch(0.985 0 0);
+  /* Tokyo Night soft periwinkle-white foreground */
+  --foreground: #c8d3f5;
 
-  /* zinc-50 */
-  --primary: oklch(0.985 0 0);
+  /* Primary action / text */
+  --primary: #c8d3f5;
 
-  /* zinc-950 */
-  --primary-foreground: oklch(0.141 0.005 285.823);
+  /* Deep night foreground on primary buttons */
+  --primary-foreground: #161822;
 
-  /* zinc-800 */
-  --secondary: oklch(0.274 0.006 286.033);
+  /* Tokyo Night elevated pill / badge background */
+  --secondary: #23273a;
 
-  /* zinc-50 */
-  --secondary-foreground: oklch(0.985 0 0);
+  /* Secondary foreground */
+  --secondary-foreground: #c8d3f5;
 
-  /* zinc-800 */
-  --muted: oklch(0.274 0.006 286.033);
+  /* Muted surface */
+  --muted: #23273a;
 
-  /* zinc-400 */
-  --muted-foreground: oklch(0.705 0.015 286.067);
+  /* Readable muted slate-indigo text */
+  --muted-foreground: #828bb8;
 
-  /* zinc-900 */
-  --card: oklch(0.21 0.006 285.885);
+  /* Elevated dark cards */
+  --card: #1d2030;
 
-  /* zinc-50 */
-  --card-foreground: oklch(0.985 0 0);
+  /* Card text */
+  --card-foreground: #c8d3f5;
 
-  /* zinc-900 */
-  --popover: oklch(0.21 0.006 285.885);
+  /* Popovers */
+  --popover: #1e2233;
 
-  /* zinc-50 */
-  --popover-foreground: oklch(0.985 0 0);
+  /* Popover text */
+  --popover-foreground: #c8d3f5;
 
-  /* zinc-700 */
-  --popover-border: oklch(0.37 0.013 285.805);
+  /* Popover border */
+  --popover-border: #323854;
 
-  /* zinc-800 */
-  --accent: oklch(0.274 0.006 286.033);
+  /* Accent */
+  --accent: #282d42;
 
-  --accent2: color-mix(in oklab, var(--accent) 20%, transparent);
+  --accent2: color-mix(in oklab, var(--accent) 35%, transparent);
 
-  /* zinc-50 */
-  --accent-foreground: oklch(0.985 0 0);
+  /* Accent foreground */
+  --accent-foreground: #c8d3f5;
 
-  /* zinc-800 */
-  --border: oklch(0.274 0.006 286.033);
+  /* Border */
+  --border: #292e44;
 
-  --edge: color-mix(in oklab, var(--border) 50%, var(--background));
+  --edge: color-mix(in oklab, var(--border) 75%, var(--background));
 
-  /* Minimal dotted lines (Krishna Gupta style) */
+  /* Minimal dotted lines */
   --line-soft: color-mix(in oklab, var(--foreground) 24%, transparent);
   --line-dot: color-mix(in oklab, var(--foreground) 12%, transparent);
 
-  /* zinc-800 */
-  --input: oklch(0.274 0.006 286.033);
+  /* Input */
+  --input: #292e44;
 
-  /* zinc-500 */
-  --ring: oklch(0.552 0.016 285.938);
+  /* Ring */
+  --ring: #7aa2f7;
 
-  /* green-500 */
-  --success: oklch(0.723 0.219 149.579);
+  /* Info */
+  --info: #7dcfff;
 
-  /* red-700 */
-  --destructive: oklch(0.505 0.213 27.518);
+  /* Success */
+  --success: #9ece6a;
 
-  /* blue-500 */
-  --link: oklch(0.623 0.214 259.815);
+  /* Destructive */
+  --destructive: #f7768e;
 
-  /* zinc-900 */
-  --code: oklch(0.21 0.006 285.885);
+  /* Link */
+  --link: #7aa2f7;
 
-  /* zinc-50 */
-  --code-foreground: oklch(0.985 0 0);
+  /* Code blocks */
+  --code: #131520;
 
-  /* zinc-500 */
-  --code-number: oklch(0.552 0.016 285.938);
+  --code-foreground: #c8d3f5;
 
-  /* zinc-800 */
-  --code-highlight: oklch(0.274 0.006 286.033);
+  --code-number: #565f89;
 
-  /* zinc-50 */
-  --selection: oklch(0.985 0 0);
+  --code-highlight: #262b40;
 
-  /* zinc-950 */
-  --selection-foreground: oklch(0.141 0.005 285.823);
+  /* Selection */
+  --selection: #33467c;
 
-  --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
+  --selection-foreground: #c8d3f5;
 
-  /* NSR 3D Isometric Monogram Colors - Dark Theme */
-  --color-hero-bg: color-mix(in oklab, var(--background) 80%, transparent);
-  --color-stroke: #222225;
-  --color-stroke-hover: #3f3f46;
-  --color-hatch: #131316;
-  --color-depth: rgba(10, 10, 12, 0.5);
-  --color-grid: rgba(255, 255, 255, 0.045);
-  --color-helper: rgba(255, 255, 255, 0.1);
-  --color-text-var: rgba(255, 255, 255, 0.25);
-  --color-stroke-mix: color-mix(in oklab, var(--foreground) 32%, var(--background));
-  --color-stroke-hover-mix: color-mix(in oklab, var(--foreground) 65%, var(--background));
-  --color-hatch-mix: color-mix(in oklab, var(--foreground) 22%, var(--background));
+  --shadow-popover: 0 8px 30px rgba(8, 10, 18, 0.65);
+
+  /* NSR 3D Isometric Monogram Colors - Tokyo Night Dark Theme */
+  --color-hero-bg: color-mix(in oklab, var(--card) 82%, transparent);
+  --color-stroke: #292e44;
+  --color-stroke-hover: #565f89;
+  --color-hatch: #141620;
+  --color-depth: rgba(12, 14, 24, 0.55);
+  --color-grid: rgba(122, 162, 247, 0.06);
+  --color-helper: rgba(122, 162, 247, 0.14);
+  --color-text-var: rgba(200, 211, 245, 0.3);
+  --color-stroke-mix: color-mix(in oklab, #7aa2f7 32%, var(--background));
+  --color-stroke-hover-mix: color-mix(in oklab, #7aa2f7 65%, var(--background));
+  --color-hatch-mix: color-mix(in oklab, #bb9af7 22%, var(--background));
 }
 
 @layer base {
@@ -434,7 +433,6 @@
 
     pre {
       @apply overflow-x-auto overscroll-x-none px-4 py-4 has-data-line-numbers:px-0;
-      /* @apply supports-timeline-scroll:scroll-fade-effect-x supports-timeline-scroll:[--mask-offset-right:-1px] supports-timeline-scroll:[--mask-width:24px] supports-timeline-scroll:has-data-line-numbers:[--mask-offset-left:calc(var(--spacing)*16-4px)]; */
     }
 
     code {

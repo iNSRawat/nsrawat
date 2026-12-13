@@ -32,10 +32,10 @@ export function useSound(url: string) {
         .webkitAudioContext;
 
     if (!AudioContextClass) {
-      console.warn("Web Audio API is not supported in this browser.");
       return;
     }
 
+    let cancelled = false;
     const audioCtx = new AudioContextClass();
     audioCtxRef.current = audioCtx;
 
@@ -43,11 +43,20 @@ export function useSound(url: string) {
       .then((res) => res.arrayBuffer())
       .then((data) => audioCtx.decodeAudioData(data))
       .then((decoded) => {
-        bufferRef.current = decoded;
+        if (!cancelled) {
+          bufferRef.current = decoded;
+        }
       })
-      .catch((err) => {
-        console.log(`Failed to load click sound from ${url}:`, err);
+      .catch(() => {
+        // Ignore audio preload failures (e.g. offline or blocked).
       });
+
+    return () => {
+      cancelled = true;
+      audioCtxRef.current = null;
+      bufferRef.current = null;
+      void audioCtx.close().catch(() => {});
+    };
   }, [url]);
 
   const play = useCallback((volume: number = 1) => {

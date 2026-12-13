@@ -13,29 +13,29 @@
   --sp-10: 40px;
   --sp-12: 48px;
 
-  --panel-body-text: #1a1a1a;
-  --panel-body-muted: #666666;
-  --panel-border: rgba(0, 0, 0, 0.08);
-  --surface-muted: rgba(0, 0, 0, 0.05);
-  --surface-card: #fafaf7;
+  --panel-body-text: #1e2438;
+  --panel-body-muted: #556080;
+  --panel-border: rgba(46, 125, 233, 0.14);
+  --surface-muted: rgba(46, 125, 233, 0.06);
+  --surface-card: #f5f7fc;
   --surface-card-hover: #ffffff;
-  --contact-shadow-strong: rgba(0, 0, 0, 0.12);
-  --contact-shadow-soft: rgba(0, 0, 0, 0.05);
+  --contact-shadow-strong: rgba(30, 41, 82, 0.14);
+  --contact-shadow-soft: rgba(30, 41, 82, 0.06);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --link: #444444;
+  --link: #2e7de9;
 }
 
 :is(.dark, .dark *) .books-theme-wrapper,
 .books-theme-wrapper.dark {
-  --panel-body-text: #ebebe6;
-  --panel-body-muted: #8a8a8a;
-  --panel-border: rgba(255, 255, 255, 0.08);
-  --surface-muted: rgba(255, 255, 255, 0.06);
-  --surface-card: #18181b;
-  --surface-card-hover: #27272a;
-  --contact-shadow-strong: rgba(0, 0, 0, 0.55);
-  --contact-shadow-soft: rgba(0, 0, 0, 0.22);
-  --link: #a0a0a0;
+  --panel-body-text: #c8d3f5;
+  --panel-body-muted: #828bb8;
+  --panel-border: rgba(122, 162, 247, 0.14);
+  --surface-muted: rgba(122, 162, 247, 0.08);
+  --surface-card: #1d2030;
+  --surface-card-hover: #282d42;
+  --contact-shadow-strong: rgba(8, 10, 18, 0.65);
+  --contact-shadow-soft: rgba(8, 10, 18, 0.3);
+  --link: #7aa2f7;
 }
 
 .books-wall-container {
