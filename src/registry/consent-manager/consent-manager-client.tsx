@@ -1,6 +1,6 @@
 "use client";
 
-import { ClientSideOptionsProvider } from "@c15t/nextjs/client";
+import { ConsentRoot, local } from "@c15t/nextjs";
 
 export function ConsentManagerClient({
   children,
@@ -8,18 +8,21 @@ export function ConsentManagerClient({
   children: React.ReactNode;
 }) {
   return (
-    <ClientSideOptionsProvider
-      callbacks={{
-        onConsentSet({ preferences }) {
-          if (preferences.measurement) {
-            // Enable measurement tracking
-          } else {
-            // Disable measurement tracking
-          }
+    <ConsentRoot
+      options={{
+        mode: local({ acknowledgeNoRecords: true }),
+        callbacks: {
+          onPermissionsChanged({ snapshot }) {
+            if (snapshot.effectivePermissions.measurement) {
+              // Enable measurement tracking
+            } else {
+              // Disable measurement tracking
+            }
+          },
         },
       }}
     >
       {children}
-    </ClientSideOptionsProvider>
+    </ConsentRoot>
   );
 }

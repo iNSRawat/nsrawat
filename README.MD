@@ -46,7 +46,7 @@ This portfolio site takes inspiration from [chanhdai.com](https://github.com/ncd
 
 ### Tech & Features
 
-- ⚛️ Built with **React 19.3**, **Next.js 16.4**, and **shadcn/ui 4.23**
+- ⚛️ Built with **React 19.3**, **Next.js 16.5**, and **shadcn/ui 4.24**
 - 🎉 Powered by **TypeScript** and [Tailwind CSS v4.3](https://tailwindcss.com)
 - 👀 Theming in dark mode with [shadcn/ui Dark Mode](https://ui.shadcn.com/docs/dark-mode/next) colors for better contrast.
 - 📊 Website analytics with [umami](https://umami.is/).
