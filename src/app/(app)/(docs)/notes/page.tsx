@@ -39,7 +39,7 @@ export default function NotesPage() {
 
       <StripedSeparator />
 
-      <div className="grid grid-cols-1 md:grid-cols-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
         {/* Registry Components */}
         {components.map((component, i) => (
           <Link
@@ -47,6 +47,7 @@ export default function NotesPage() {
             href={`/notes/${component.name}`}
             className={cn(
               "group flex items-center gap-2.5 border-b border-edge bg-background/50 px-2.5 py-2 transition-colors hover:bg-muted/50 sm:px-3 sm:py-2.5",
+              i % 2 === 0 ? "sm:max-md:border-r" : "",
               i % 3 !== 2 ? "md:border-r" : "",
             )}
           >
@@ -60,26 +61,35 @@ export default function NotesPage() {
         ))}
 
         {/* Snippets */}
-        {snippets.map((snippet, i) => (
-          <Link
-            key={snippet.slug}
-            href={`/notes/${snippet.slug}`}
-            className={cn(
-              "group flex items-center gap-2.5 border-b border-edge bg-background/50 px-2.5 py-2 transition-colors hover:bg-muted/50 sm:px-3 sm:py-2.5",
-              // Continue the parity check from the previous list
-              (i + components.length) % 3 !== 2 ? "md:border-r" : "",
-            )}
-          >
-            <div className="flex size-6 shrink-0 items-center justify-center rounded-md border border-edge bg-background/50 text-muted-foreground transition-colors group-hover:border-foreground/20 group-hover:text-foreground">
-              <ComponentIcon variant={snippet.slug} className="size-3.5" />
-            </div>
-            <div className="flex min-w-0 flex-1 items-center justify-between">
-              <span className="truncate text-xs sm:text-[13px] font-medium text-foreground/85 transition-colors group-hover:text-foreground">
-                {snippet.metadata.title}
-              </span>
-            </div>
-          </Link>
-        ))}
+        {snippets.map((snippet, i) => {
+          const totalIndex = i + components.length;
+          return (
+            <Link
+              key={snippet.slug}
+              href={`/notes/${snippet.slug}`}
+              className={cn(
+                "group flex items-center gap-2.5 border-b border-edge bg-background/50 px-2.5 py-2 transition-colors hover:bg-muted/50 sm:px-3 sm:py-2.5",
+                // Continue the parity check from the previous list
+                totalIndex % 2 === 0 ? "sm:max-md:border-r" : "",
+                totalIndex % 3 !== 2 ? "md:border-r" : "",
+              )}
+            >
+              <div className="flex size-6 shrink-0 items-center justify-center rounded-md border border-edge bg-background/50 text-muted-foreground transition-colors group-hover:border-foreground/20 group-hover:text-foreground">
+                <ComponentIcon variant={snippet.slug} className="size-3.5" />
+              </div>
+              <div className="flex min-w-0 flex-1 items-center justify-between">
+                <span className="truncate text-xs sm:text-[13px] font-medium text-foreground/85 transition-colors group-hover:text-foreground">
+                  {snippet.metadata.title}
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+
+        {/* Fill empty grid cell to complete the 2-column row on tablet */}
+        {(components.length + snippets.length) % 2 !== 0 && (
+          <div className="hidden border-b border-edge sm:block md:hidden" />
+        )}
 
         {/* Fill empty grid cells to complete the 3-column row */}
         {Array.from({

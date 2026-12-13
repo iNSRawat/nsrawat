@@ -255,7 +255,7 @@ export default async function ComponentPage({
               </TabsTrigger>
             </TabsList>
             <TabsContent value="preview" id="preview" className="scroll-mt-24">
-              <div className="flex min-h-[350px] w-full items-center justify-center rounded-xl border border-edge bg-background p-10">
+              <div className="flex min-h-[350px] w-full items-center justify-center rounded-xl border border-edge bg-background p-4 sm:p-10">
                 {DemoComponent ? (
                   <DemoComponent />
                 ) : (

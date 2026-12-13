@@ -241,7 +241,7 @@ export function DeveloperContactForm() {
               type="button"
               onClick={() => setActiveFile("contact")}
               className={cn(
-                "ml-8 flex w-full items-center gap-1.5 rounded px-1 py-0.5 text-left",
+                "ml-8 flex w-[calc(100%-2rem)] items-center gap-1.5 rounded px-1 py-0.5 text-left",
                 activeFile === "contact" ? t.fileActive : t.fileInactive,
               )}
             >
@@ -252,7 +252,7 @@ export function DeveloperContactForm() {
               type="button"
               onClick={() => setActiveFile("socialLinks")}
               className={cn(
-                "ml-8 flex w-full items-center gap-1.5 rounded px-1 py-0.5 text-left",
+                "ml-8 flex w-[calc(100%-2rem)] items-center gap-1.5 rounded px-1 py-0.5 text-left",
                 activeFile === "socialLinks" ? t.fileActive : t.fileInactive,
               )}
             >
@@ -274,7 +274,13 @@ export function DeveloperContactForm() {
         {/* Editor Area */}
         <div className="flex min-h-[320px] flex-1 flex-col overflow-hidden">
           {/* Editor Tabs */}
-          <div className={cn("flex border-b", t.sidebarBg, t.border)}>
+          <div
+            className={cn(
+              "no-scrollbar flex overflow-x-auto border-b",
+              t.sidebarBg,
+              t.border,
+            )}
+          >
             <button
               type="button"
               onClick={() => setActiveFile("contact")}
@@ -411,7 +417,7 @@ function CodeEditor({
             placeholder="Your Name"
             disabled={isLoading}
             className={cn(
-              "inline-block w-full max-w-[280px] border-none bg-transparent font-mono text-sm focus:outline-none",
+              "inline-block min-w-0 flex-1 max-w-[280px] border-none bg-transparent font-mono text-sm focus:outline-none",
               t.string,
               t.stringPlaceholder,
             )}
@@ -434,7 +440,7 @@ function CodeEditor({
             placeholder="you@email.com"
             disabled={isLoading}
             className={cn(
-              "inline-block w-full max-w-[280px] border-none bg-transparent font-mono text-sm focus:outline-none",
+              "inline-block min-w-0 flex-1 max-w-[280px] border-none bg-transparent font-mono text-sm focus:outline-none",
               t.string,
               t.stringPlaceholder,
             )}

@@ -62,9 +62,9 @@ export default async function ProjectDetailsPage({ params }: Props) {
   );
 
   return (
-    <div className="container relative mx-auto max-w-4xl py-10 px-4 sm:px-6 min-h-svh">
+    <div className="relative w-full py-10 px-4 sm:px-6 min-h-svh">
       {/* Sidebar TOC - Absolute positioned outside the main column for large screens */}
-      <aside className="hidden xl:block absolute top-24 left-[-16rem] w-56">
+      <aside className="hidden xl:block absolute top-24 xl:left-[-15rem] xl:w-52 2xl:left-[-16rem] 2xl:w-56">
         <div className="sticky top-24 rounded-2xl border border-white/10 bg-white/[0.02] p-5 backdrop-blur-sm shadow-xl">
           <h3 className="text-sm font-medium mb-4 text-foreground/80">
             On This Page

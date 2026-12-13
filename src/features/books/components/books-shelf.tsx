@@ -146,12 +146,12 @@ export function BooksWall({ books }: BooksShelfProps) {
 
     const handleResize = () => {
       const clientWidth = el.clientWidth;
-      if (clientWidth <= 768) {
-        setScale(
-          Math.min(1, Math.max(0.45, (clientWidth - 16) / maxWallWidth)),
-        );
+      if (clientWidth < 640) {
+        setScale(Math.min(1, Math.max(0.4, (clientWidth - 16) / maxWallWidth)));
       } else {
-        setScale(1);
+        setScale(
+          Math.min(1, Math.max(0.62, (clientWidth - 280) / maxWallWidth)),
+        );
       }
     };
 
