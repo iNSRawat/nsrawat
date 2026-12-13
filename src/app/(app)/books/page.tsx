@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function BooksPage() {
   return (
-    <div className="screen-line-x mx-auto min-h-svh md:max-w-4xl">
+    <div className="screen-line-x mx-auto min-h-svh md:max-w-3xl">
       <StripedSeparator />
 
       {/* Header matching whole website style (like bookmarks, notes, blog) */}
