@@ -10,6 +10,7 @@ import {
   HomeIcon,
   MenuIcon,
   NewspaperIcon,
+  StarIcon,
   TerminalIcon,
   UserIcon,
   XIcon,
@@ -40,6 +41,7 @@ const NAV_ICONS: Record<string, typeof HomeIcon> = {
   "/notes": BracesIcon,
   "/snippets": BracesIcon,
   "/bookmarks": BookmarkIcon,
+  "/favorites": StarIcon,
   "/books": BookOpenIcon,
   "/sponsors": HeartIcon,
 };
